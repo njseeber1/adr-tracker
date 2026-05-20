@@ -1,0 +1,50 @@
+---
+number: {{ number }}
+title: "{{ title }}"
+date: {{ date }}
+status: {{ status }}
+{% if supersedes %}supersedes: {{ supersedes }}
+{% endif %}{% if superseded_by %}superseded_by: {{ superseded_by }}
+{% endif %}{% if links %}links:
+{% for link in links %}  - type: {{ link.type }}
+    adr: {{ link.adr }}
+{% endfor %}{% endif %}---
+
+# ADR-{{ "%04d" | format(number) }}: {{ title }}
+
+**Date:** {{ date }}
+**Status:** {{ status | upper }}
+{% if supersedes %}**Supersedes:** [ADR-{{ "%04d" | format(supersedes) }}](ADR-{{ "%04d" | format(supersedes) }}.md)
+{% endif %}{% if superseded_by %}**Superseded By:** [ADR-{{ "%04d" | format(superseded_by) }}](ADR-{{ "%04d" | format(superseded_by) }}.md)
+{% endif %}
+
+---
+
+## Context
+
+<!-- Describe the forces at play: technical, political, social, project constraints.
+     What is the situation that makes this decision necessary?
+     This section should be written in neutral, factual terms - not advocating for any option. -->
+
+## Decision
+
+<!-- State the decision clearly. "We will..." or "We have decided to..."
+     Describe the full rationale - why this option over alternatives. -->
+
+## Alternatives Considered
+
+<!-- List at least two alternatives and explain why they were rejected. -->
+
+## Consequences
+
+### Positive
+
+<!-- What becomes easier, faster, or more correct as a result of this decision? -->
+
+### Negative
+
+<!-- What becomes harder? What new obligations or risks does this decision create? -->
+
+### Neutral
+
+<!-- Decisions that will need to be made as a result of this choice. -->
